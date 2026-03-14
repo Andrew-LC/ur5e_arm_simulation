@@ -1,0 +1,10 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: ur_robotiq_description
+    relative_path: urdf/robot.urdf.xacro
+  srdf:
+    relative_path: config/ur.srdf
+  package_settings:
+    author_name: Andrew LC
+    author_email: smartandrew2003@gmail.com
+    generated_timestamp: 1773152775

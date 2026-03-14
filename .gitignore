@@ -1,0 +1,12 @@
+install/
+build/
+log/
+
+src/Universal_Robots_ROS2_Description/
+
+**/__pycache__/
+*.py[cod]
+.DS_Store
+
+# Personal Notes
+work.md

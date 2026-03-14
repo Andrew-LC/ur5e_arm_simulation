@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="ur">
+
+    <!-- Args -->
+    <xacro:arg name="simulation"             default="true"/>
+    <xacro:arg name="initial_positions_file" default="$(find ur5e_moveit_config)/config/initial_positions.yaml"/>
+    <xacro:arg name="controllers_file"
+               default="$(find ur5e_moveit_config)/config/ros2_controllers.yaml"/>
+
+    <xacro:include filename="$(find ur_robotiq_description)/urdf/robot.urdf.xacro"/>
+
+    <xacro:include filename="$(find ur5e_moveit_config)/config/ur.ros2_control.xacro"/>
+    <xacro:ur_ros2_control
+        name="UR5eSystem"
+        simulation="$(arg simulation)"
+        initial_positions_file="$(arg initial_positions_file)"
+        controllers_file="$(arg controllers_file)"/>
+
+</robot>
