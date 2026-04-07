@@ -6,6 +6,7 @@ from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
+from ament_index_python.packages import get_package_prefix
 
 
 def generate_launch_description():
@@ -49,12 +50,17 @@ def generate_launch_description():
         value=models_path,
     )
 
-    set_gz_resource_path = AppendEnvironmentVariable(
+    set_model_gz_resource_path = AppendEnvironmentVariable(
         name="GZ_SIM_RESOURCE_PATH",
         value=os.path.join(
             get_package_share_directory('ur_description'),
             'meshes', 'ur5e'
         ),
+    )
+
+    set_ur_gz_resource_path = AppendEnvironmentVariable(
+        name="GZ_SIM_RESOURCE_PATH",
+        value=get_package_prefix('ur_description') + '/share',
     )
 
     pkg_ros_gz_sim = get_package_share_directory("ros_gz_sim")
@@ -115,6 +121,7 @@ def generate_launch_description():
         y_position,
         z_position,
         set_gz_resource_path,
+        set_ur_gz_resource_path,
         gazebo,
         spawn,
         bridge,
